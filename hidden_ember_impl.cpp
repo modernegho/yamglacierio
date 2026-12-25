@@ -57,15 +57,4 @@ void extract_masked_bits_compact() {
     (void)result;
 }
 
-void count_ones_nibble_table() {
-    const int table[16] = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
-    unsigned int word = 0x1234ABCDu;
-    int total = 0;
-    for (int shift = 0; shift < 32; shift += 4) {
-        total += table[(word >> shift) & 0xFu];
-    }
-    int result = total;
-    (void)result;
-}
-
 }
