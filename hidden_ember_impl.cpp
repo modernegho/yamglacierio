@@ -57,4 +57,27 @@ void extract_masked_bits_compact() {
     (void)result;
 }
 
+void count_ones_nibble_table() {
+    const int table[16] = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
+    unsigned int word = 0x1234ABCDu;
+    int total = 0;
+    for (int shift = 0; shift < 32; shift += 4) {
+        total += table[(word >> shift) & 0xFu];
+    }
+    int result = total;
+    (void)result;
+}
+
+void transpose_rectangular_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
+    int checksum = 0;
+    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
+    int result = checksum;
+    (void)result;
+}
+
 }
